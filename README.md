@@ -94,48 +94,6 @@ quem deve ser anonimizado e quem deve permanecer visível. Todo o processamento 
 
 ---
 
-## 2. Requisitos
-
-- Linux (desenvolvido e testado em Bazzite/Fedora, com Wayland e X11).
-- Python 3.11 ou superior (testado com Python 3.15).
-- FFmpeg e FFprobe no sistema (com `libx264`; `h264_vaapi` opcional).
-- Para GPU AMD: `/dev/dri/renderD128`, Mesa VA-API (`vainfo` deve mostrar o driver).
-
-```bash
-ffmpeg -version
-ffprobe -version
-vainfo   # opcional, para confirmar VA-API
-```
-
----
-
-## 3. Instalação
-
-```bash
-cd ~/Documents/MeusProgramas/FacePrivacyCCTV
-python3 -m venv .venv
-.venv/bin/pip install --upgrade pip
-.venv/bin/pip install -r requirements.txt
-```
-
-Nada é instalado globalmente. Para testes:
-
-```bash
-.venv/bin/pip install pytest
-```
-
----
-
-## 4. Arranque
-
-```bash
-./run.sh                          # equivale a .venv/bin/python -m app.main
-./run.sh /caminho/video.mp4        # abre um vídeo
-./run.sh /caminho/projeto.fpcctv   # abre um projeto
-```
-
----
-
 ## 5. Fluxo de trabalho recomendado
 
 1. **Ficheiro → Abrir vídeo** (Ctrl+O).
