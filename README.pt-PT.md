@@ -89,7 +89,7 @@ vídeo é local**: nenhum vídeo, fotograma ou rosto sai do computador.
 | Linux x86_64 (completo) | 2.1.7 | [FacePrivacyCCTV-Linux-x86_64-2.1.7.tar.gz](https://github.com/codekiller79/FacePrivacyCCTV-Downloads/releases/download/v2.1.7/FacePrivacyCCTV-Linux-x86_64-2.1.7.tar.gz) |
 | Atualização Linux 2.1.6 → 2.1.7 | 2.1.7 | [package-2.1.6-to-2.1.7-linux.zip](https://github.com/codekiller79/FacePrivacyCCTV-Downloads/releases/download/v2.1.7/package-2.1.6-to-2.1.7-linux.zip) |
 | Windows 11 x64 | 2.1.6 | [FacePrivacyCCTV-Setup-2.1.6-Windows11-x64.exe](https://github.com/codekiller79/FacePrivacyCCTV-Downloads/releases/download/v2.1.6/FacePrivacyCCTV-Setup-2.1.6-Windows11-x64.exe) |
-| Flatpak | 2.1.7 (build auto-alojada) | Ainda sem URL de repositório público — ver [docs/INSTALL-FLATPAK.md](docs/INSTALL-FLATPAK.md) |
+| Flatpak | 2.1.7 | [faceprivacy.flatpakrepo](https://codekiller79.github.io/FacePrivacyCCTV-Flatpak/faceprivacy.flatpakrepo) |
 
 Todas as releases: <https://github.com/codekiller79/FacePrivacyCCTV-Downloads/releases>
 
@@ -112,7 +112,14 @@ Use o instalador 2.1.6 acima em Windows 11 x64. **Ainda não existe uma build Wi
 
 ### Flatpak
 
-O Flatpak 2.1.7 foi compilado e testado no Bazzite, mas ainda não há repositório HTTPS público, e **não está no Flathub**. Ver [docs/INSTALL-FLATPAK.md](docs/INSTALL-FLATPAK.md).
+```bash
+flatpak remote-add --user --if-not-exists faceprivacycctv \
+  https://codekiller79.github.io/FacePrivacyCCTV-Flatpak/faceprivacy.flatpakrepo
+flatpak install --user faceprivacycctv io.github.codekiller79.FacePrivacyCCTV
+flatpak update --user io.github.codekiller79.FacePrivacyCCTV
+```
+
+Repositório OSTree assinado (GPG) alojado no GitHub Pages. **Não está no Flathub.** Detalhes em [docs/INSTALL-FLATPAK.md](docs/INSTALL-FLATPAK.md).
 
 ## Documentação
 
