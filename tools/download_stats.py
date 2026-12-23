@@ -323,9 +323,20 @@ def run(repo: str, docs: Path, token: str | None, now: datetime,
     assets = collect(repo, token, fetch)
     snapshot = snapshot_payload(assets, repo, now)
     previous = previous_snapshot(docs, now)
-    save_snapshot(docs, snapshot, now)
+    today_path = docs / "stats" / f"{now.date().isoformat()}.json"
+    existing = load_snapshot(today_path)
+    if (
+        existing
+        and existing.get("totals") == snapshot["totals"]
+        and existing.get("assets") == snapshot["assets"]
+    ):
+        snapshot = existing  # sem alterações reais: mantém o timestamp e evita commits vazios
+    else:
+        save_snapshot(docs, snapshot, now)
     markdown = render_markdown(snapshot, previous, now)
-    (docs / "download-stats.md").write_text(markdown, encoding="utf-8")
+    target = docs / "download-stats.md"
+    if not target.is_file() or target.read_text(encoding="utf-8") != markdown:
+        target.write_text(markdown, encoding="utf-8")
     return snapshot
 
 
