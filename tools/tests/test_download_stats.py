@@ -148,9 +148,13 @@ def test_repeated_collection_same_day_is_idempotent(tmp_path):
         {"name": "a.exe", "download_count": 3},
     ]}])
     stats.run("r", docs, None, now, fetch)
+    first = (docs / "stats" / "2026-12-23.json").read_text()
+    markdown = (docs / "download-stats.md").read_text()
     stats.run("r", docs, None, now, fetch)
     assert len(list((docs / "stats").glob("*.json"))) == 1
-    assert "Variação desde o snapshot anterior" not in (docs / "download-stats.md").read_text()
+    assert (docs / "stats" / "2026-12-23.json").read_text() == first, "timestamp mudou sem dados novos"
+    assert (docs / "download-stats.md").read_text() == markdown
+    assert "Variação desde o snapshot anterior" not in markdown
 
 
 def test_markdown_has_required_sections(tmp_path):
