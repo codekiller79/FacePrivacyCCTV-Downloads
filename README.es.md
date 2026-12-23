@@ -10,6 +10,8 @@ Desarrollado por **Marco Serra**.
 
 [English](README.md) · [Português (Portugal)](README.pt-PT.md) · **Español**
 
+**Estadísticas de descargas:** [docs/download-stats.md](docs/download-stats.md)
+
 FacePrivacy CCTV es una aplicación de escritorio para Linux y Windows (PySide6 +
 OpenCV + FFmpeg) que detecta rostros y matrículas en vídeos de videovigilancia,
 los sigue en el tiempo y permite al operador decidir, elemento a elemento, qué
