@@ -1,6 +1,6 @@
 # Download Statistics / Estatísticas de downloads
 
-Última atualização: **2026-12-24T12:26:47+00:00** · Repositório: [`codekiller79/FacePrivacyCCTV-Downloads`](https://github.com/codekiller79/FacePrivacyCCTV-Downloads)
+Última atualização: **2026-12-25T12:11:52+00:00** · Repositório: [`codekiller79/FacePrivacyCCTV-Downloads`](https://github.com/codekiller79/FacePrivacyCCTV-Downloads)
 
 > Contagens acumuladas publicadas pela GitHub API. **Downloads não são utilizadores únicos nem instalações concluídas.** Manifestos e checksums não contam como instalações.
 
@@ -23,8 +23,8 @@
 | Instaladores | +0 |
 | Windows | +0 |
 | Linux | +0 |
-| Patches | +1 |
-| **Todos** | **+1** |
+| Patches | +0 |
+| **Todos** | **+0** |
 
 Assets novos sem baseline anterior: 0 · assets removidos: 0. Um asset novo não entra como 'novos downloads' diários.
 
